@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vine Studio | Websites Done Right</title>
+<meta name="claude:search" content="Homepage concept for Vine Studio, a small web design studio in Bhaderwah, Jammu and Kashmir. A vine grows down the page as you scroll, a mock website builds itself in the hero, services reveal previews on hover and the free demo steps advance while scrolling. Minimal off-white and purple design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F4;--tint:rgba(20,18,20,.045);--text:#141214;--muted:#4A4540;--line:rgba(20,18,20,.18);--brand:#511270;--btn:#141214;--on:#FAF8F4;--card:#fff;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "DM Sans",system-ui,sans-serif;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 0 72px;position:relative}
+section{position:relative;z-index:1}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1120px;margin:0 auto;padding:0 24px}
+.logo{font-weight:600;font-size:20px;color:var(--brand);text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-size:16px}
+.nav a:hover{color:var(--brand)}
+.btn{display:inline-block;background:var(--btn);color:var(--on)!important;padding:14px 22px;border-radius:4px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.tl{color:var(--brand);font-weight:600;text-underline-offset:4px}
+.mb{display:none;background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:4px;font:inherit;cursor:pointer}
+@media(max-width:760px){.mb{display:block}.nav{position:fixed;top:0;right:0;bottom:0;width:78%;max-width:320px;flex-direction:column;align-items:flex-start;justify-content:center;padding:32px;background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .35s;z-index:40}.nav.open{transform:none}.nav a{font-size:22px}}
+.hero{padding:72px 0 88px}
+.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,60px);letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:30em;margin:20px 0 28px}
+.hero .row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.stage{position:relative;min-height:340px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;animation:pop .7s both}
+.mk-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mk-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.mk-b{padding:18px}
+.mk-nav{display:flex;justify-content:space-between;margin-bottom:22px;animation:pop .6s .5s both}
+.mk-nav b{width:60px;height:8px;background:var(--brand)}.mk-nav span{width:90px;height:8px;background:var(--line)}
+.mk-h{font-weight:600;font-size:24px;line-height:1.2;min-height:60px}
+.mk-h u{display:inline-block;width:2px;height:.9em;background:var(--brand);vertical-align:-2px;margin-left:2px;animation:bl 1s steps(2) infinite;text-decoration:none}
+.ln{height:8px;background:var(--line);margin:10px 0;animation:grow .7s both}
+.mk-btn{width:110px;height:30px;background:var(--btn);margin-top:16px;animation:pop .6s 2.2s both}
+.mk-img{height:96px;background:var(--tint);margin-top:18px;border:1px solid var(--line);animation:pop .6s 2.6s both}
+.ph{position:absolute;right:-8px;bottom:-26px;width:112px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 10px;animation:pop .7s 3s both,fl 5s 3.7s ease-in-out infinite}
+.ph b{display:block;height:44px;background:var(--tint);margin-bottom:8px}.ph span{display:block;height:6px;background:var(--line);margin:6px 0}.ph em{display:block;height:20px;background:var(--btn);margin-top:10px}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bl{50%{opacity:0}}@keyframes fl{50%{transform:translateY(-8px)}}
+.ln{transform-origin:left}
+.mq{background:var(--btn);color:var(--on);overflow:hidden;white-space:nowrap;padding:16px 0;position:relative;z-index:1}
+.mq div{display:inline-block;animation:mq 28s linear infinite}
+.mq span{font-size:20px;font-weight:600;margin:0 22px}.mq i{opacity:.55;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sv{background:var(--tint);padding:96px 0}
+.sv h2,.how h2,.cta h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.01em}
+.sv .lead{color:var(--muted);margin:14px 0 40px;max-width:32em}
+.sr{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:baseline;padding:22px 4px;border-top:1px solid var(--line);text-decoration:none;transition:padding .3s,color .3s}
+.sr:last-child{border-bottom:1px solid var(--line)}
+.sr small{color:var(--brand);font-weight:600;font-size:15px}
+.sr h3{font-size:clamp(22px,3vw,30px)}
+.sr p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.sr b{font-size:22px;transition:transform .3s}
+.sr:hover,.sr:focus-visible{padding-left:16px;color:var(--brand)}.sr:hover b{transform:translateX(6px)}
+.pv{position:fixed;left:0;top:0;width:230px;padding:18px;background:var(--btn);color:var(--on);border-radius:4px;pointer-events:none;opacity:0;transform:translate(-999px,-999px);transition:opacity .2s;z-index:50}
+.pv.on{opacity:1}.pv strong{display:block;font-size:44px;line-height:1}.pv span{font-size:15px;line-height:1.4;display:block;margin-top:10px}
+@media(hover:none){.pv{display:none}}
+.steps{height:340vh;position:relative}
+.pin{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:100svh;display:flex;align-items:center}
+.sg{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;width:100%}
+.big{font-size:clamp(110px,20vw,230px);font-weight:600;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--brand);letter-spacing:-.04em;transition:opacity .25s}
+.how h2{margin-bottom:28px}
+.si{padding:14px 0 14px 20px;border-left:2px solid var(--line);opacity:.4;transition:opacity .4s,border-color .4s}
+.si.a{opacity:1;border-color:var(--brand)}
+.si h3{font-size:22px}.si p{margin:4px 0 0;color:var(--muted)}
+.note{color:var(--muted);font-size:15px;margin-top:20px}
+.cta{background:var(--btn);color:var(--on);padding:112px 0;text-align:center}
+.cta .wrap{padding:0 24px}
+.cta p{margin:18px auto 30px;max-width:30em;opacity:.9}
+.cta .btn{background:var(--on);color:var(--btn)!important}
+.cta small{display:block;margin-top:18px;opacity:.8}
+footer{position:relative;z-index:1;padding:48px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 56px;justify-content:space-between}
+footer a{display:block;text-decoration:none;margin:4px 0}footer a:hover{color:var(--brand)}
+footer .c{width:100%;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+.vine{position:absolute;left:max(0px,calc(50% - 600px));top:0;width:56px;pointer-events:none;z-index:0;overflow:visible}
+.vine path.st{fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linecap:round}
+.lf{fill:var(--brand);opacity:0;transform:scale(0);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.lf.on{opacity:1;transform:scale(1)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media(max-width:860px){.hg,.sg{grid-template-columns:1fr;gap:36px}.big{font-size:96px}.wrap{padding-left:60px}.stage{min-height:300px;margin-right:12px}.hero{padding-top:48px}.sr{grid-template-columns:40px 1fr auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.js .rv{opacity:1;transform:none}.lf{opacity:1;transform:none}.steps{height:auto;padding:80px 0}.pin{position:static;height:auto}.si{opacity:1}.mq div{animation:none}}
+</style>
+</head>
+<body>
+<svg class="vine" id="vine" width="56" aria-hidden="true"><path class="st" d=""/><g></g></svg>
+<header><div class="hd"><a class="logo" href="#top">Vine Studio</a>
+<button class="mb" id="mb" aria-label="Open menu" aria-expanded="false">Menu</button>
+<nav class="nav" id="nav"><a href="#services"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Services</a><a href="#how">How it works</a><a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Contact</a><a class="btn" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get your free demo</a></nav></div></header>
+
+<section class="hero" id="top"><div class="wrap hg">
+<div><h1 class="rv">We build websites that build your business.</h1>
+<p class="rv">Modern, affordable websites for businesses, creators and brands that want a proper presence online.</p>
+<div class="row rv"><a class="btn" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get your free demo</a><a class="tl" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get a quote</a></div></div>
+<div class="stage" aria-hidden="true"><div class="mock"><div class="mk-bar"><i></i><i></i><i></i></div><div class="mk-b">
+<div class="mk-nav"><b></b><span></span></div>
+<div class="mk-h"><span id="ty"></span><u></u></div>
+<div class="ln" style="width:90%;animation-delay:1.6s"></div><div class="ln" style="width:65%;animation-delay:1.9s"></div>
+<div class="mk-btn"></div><div class="mk-img"></div></div></div>
+<div class="ph"><b></b><span></span><span style="width:70%"></span><em></em></div></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="sv" id="services"><div class="wrap">
+<h2 data-leaf class="rv">Services</h2>
+<p class="lead rv">Design, build and the media around it, all from one small studio.</p>
+<div id="list"></div></div></section>
+<div class="pv" id="pv" aria-hidden="true"><strong></strong><span></span></div>
+
+<section class="how" id="how"><div class="steps" id="steps"><div class="pin"><div class="wrap sg">
+<div><div class="big" id="big">01</div></div>
+<div><h2 data-leaf>How the free demo works</h2>
+<div id="si"></div>
+<p class="note">The demo is a temporary preview. If you don’t go ahead, we delete it and the files you sent.</p></div>
+</div></div></div></section>
+
+<section class="cta" id="contact"><div class="wrap"><h2>What could your website do?</h2>
+<p>Tell us about your business. We’ll make a free one-page demo from the material you share.</p>
+<a class="btn" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get your free demo</a>
+<small>Free, one page, no obligation. Most projects usually take under 7 days.</small></div></section>
+
+<footer><div class="wrap">
+<div><strong style="color:var(--brand)">Vine Studio</strong><br>Websites Done Right.</div>
+<div><a href="#top">Home</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
+<div><a href="mailto:vinestudio.in@gmail.com">vinestudio.in@gmail.com</a><a href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Instagram</a><span>Bhaderwah, Jammu and Kashmir</span></div>
+<div class="c">© 2026 Vine Studio. All rights reserved.</div></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var S=[["Website design","Layouts that look like your business.","Figma designs for desktop and mobile"],["Website development","Business websites and one-page landing pages.","Fast, responsive, hand-coded pages"],["SEO","Make your site easier to find.","Titles, structure and technical basics"],["Graphic design","Posters, menus and social creatives.","Consistent visuals for print and feed"],["Local photoshoot","Real photos of your place and products.","Photos you can use on your site"],["Video shoot","Short videos for your business.","Reels and promo clips"],["Video edit","Turn raw footage into clean cuts.","Cuts, captions and sound"]];
+var T=[["Message us","Tell us about your business on Instagram."],["Share your material","Send your photos, logo and what you want the website to say."],["Review one page","We make a one-page demo from what you share for you to review."],["Choose what happens next","If you like it, we build the real website from scratch. If not, there’s no obligation."]];
+var IG="https://instagram.com/vinestudio.in";
+document.getElementById('list').innerHTML=S.map(function(s,i){return '<a class="sr rv" href="'+IG+'" target="_blank" rel="noopener noreferrer" data-n="0'+(i+1)+'" data-d="'+s[2]+'"><small>0'+(i+1)+'</small><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div><b aria-hidden="true">→</b></a>'}).join('');
+document.getElementById('si').innerHTML=T.map(function(t){return '<div class="si"><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>'}).join('');
+var m=S.map(function(s){return '<span>'+s[0]+'</span><i>•</i>'}).join('');document.getElementById('mq').innerHTML=m+m+m+m;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+var N=["Pine View Homestay","Your café, online","A portfolio that works"],ty=document.getElementById('ty'),ni=0,ci=0,del=false;
+function tick(){var t=N[ni];ty.textContent=t.slice(0,ci);if(!del&&ci<t.length){ci++;setTimeout(tick,85)}else if(!del){del=true;setTimeout(tick,2200)}else if(ci>0){ci--;setTimeout(tick,40)}else{del=false;ni=(ni+1)%N.length;setTimeout(tick,400)}}
+if(RM){ty.textContent=N[0]}else{setTimeout(tick,900)}
+var pv=document.getElementById('pv');
+document.querySelectorAll('.sr').forEach(function(r){r.addEventListener('mouseenter',function(){pv.querySelector('strong').textContent=r.dataset.n;pv.querySelector('span').textContent=r.dataset.d;pv.classList.add('on')});r.addEventListener('mouseleave',function(){pv.classList.remove('on')});r.addEventListener('mousemove',function(e){pv.style.transform='translate('+(e.clientX+22)+'px,'+(e.clientY+16)+'px)'})});
+var mb=document.getElementById('mb'),nav=document.getElementById('nav');
+function tg(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';mb.style.position=o?'relative':'';mb.style.zIndex=o?'41':''}
+mb.onclick=function(){tg(!nav.classList.contains('open'))};
+nav.querySelectorAll('a').forEach(function(a){a.onclick=function(){tg(false)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){tg(false);mb.focus()}});
+var vine=document.getElementById('vine'),vp=vine.querySelector('path'),vg=vine.querySelector('g'),NS='http://www.w3.org/2000/svg',L=1,leaves=[];
+function xAt(y){return 28+10*Math.sin(y/110)}
+function build(){var H=document.documentElement.scrollHeight,d='';vine.setAttribute('height',H);vine.setAttribute('viewBox','0 0 56 '+H);
+for(var y=0;y<=H;y+=20){d+=(y?'L':'M')+xAt(y).toFixed(1)+' '+y}
+vp.setAttribute('d',d);L=vp.getTotalLength();vp.style.strokeDasharray=L;vg.innerHTML='';
+leaves=[].map.call(document.querySelectorAll('[data-leaf]'),function(h,i){var y=h.getBoundingClientRect().top+scrollY+20,g=document.createElementNS(NS,'g'),l=document.createElementNS(NS,'path');
+g.setAttribute('transform','translate('+xAt(y).toFixed(1)+' '+y+') scale('+(i%2?1:-1)+' 1) rotate(-25)');l.setAttribute('d','M0 0C6-9 18-9 24 0C18 9 6 9 0 0Z');l.setAttribute('class','lf');g.appendChild(l);vg.appendChild(g);return{el:l,y:y}});
+[[.12,1],[.3,-1],[.5,1],[.7,-1],[.88,1]].forEach(function(p){var y=H*p[0],g=document.createElementNS(NS,'g'),l=document.createElementNS(NS,'path');
+g.setAttribute('transform','translate('+xAt(y).toFixed(1)+' '+y+') scale('+p[1]+' 1) rotate(-25)');l.setAttribute('d','M0 0C5-7 14-7 18 0C14 7 5 7 0 0Z');l.setAttribute('class','lf');g.appendChild(l);vg.appendChild(g);leaves.push({el:l,y:y})});
+upd()}
+var st=document.getElementById('steps'),big=document.getElementById('big'),sis=document.querySelectorAll('.si'),cur=-1;
+function upd(){var H=document.documentElement.scrollHeight,vy=scrollY+innerHeight*.65;
+vp.style.strokeDashoffset=RM?0:Math.max(0,L-L*Math.min(1,vy/H));
+leaves.forEach(function(l){l.el.classList.toggle('on',RM||l.y<vy)});
+var r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),i=RM?0:Math.min(3,Math.floor(p*4));
+if(i!==cur){cur=i;sis.forEach(function(s,k){s.classList.toggle('a',RM||k===i)});big.textContent='0'+(i+1)}}
+var q=0;addEventListener('scroll',function(){if(!q){q=requestAnimationFrame(function(){q=0;upd()})}},{passive:true});
+addEventListener('resize',build);addEventListener('load',build);build();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+</script>
+</body>
+</html>

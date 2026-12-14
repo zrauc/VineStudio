@@ -5,22 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#511270">
     <title>About Vine Studio | Websites Done Right</title>
-    <meta name="description" content="We're Vine Studio. We build websites for businesses that want a proper presence online.">
+    <meta name="description" content="Meet Vine Studio, a small web design and development team based in Bhaderwah, Jammu and Kashmir.">
     <link rel="canonical" href="https://vinestudio.in/about/">
     <meta property="og:title" content="About Vine Studio | Websites Done Right">
-    <meta property="og:description" content="We're Vine Studio. We build websites for businesses that want a proper presence online.">
+    <meta property="og:description" content="Meet Vine Studio, a small web design and development team based in Bhaderwah, Jammu and Kashmir.">
     <meta property="og:image" content="https://vinestudio.in/assets/img/og-image.jpg">
     <meta property="og:url" content="https://vinestudio.in/about/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="About Vine Studio | Websites Done Right">
-    <meta name="twitter:description" content="We're Vine Studio. We build websites for businesses that want a proper presence online.">
+    <meta name="twitter:description" content="Meet Vine Studio, a small web design and development team based in Bhaderwah, Jammu and Kashmir.">
     <meta name="twitter:image" content="https://vinestudio.in/assets/img/og-image.jpg">
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/assets/brand/favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="/assets/css/styles.css">
+    <script src="/assets/js/config.js" defer></script>
     <script src="/assets/js/main.js" defer></script>
     <script type="application/ld+json">
       {
@@ -41,34 +42,30 @@
             },
             "sameAs": ["https://instagram.com/vinestudio.in"],
             "founder": [
-              { "@id": "https://vinestudio.in/founder/#aftab-ahmed" },
-              { "@id": "https://vinestudio.in/founder/#ritish-sharma" },
-              { "@id": "https://vinestudio.in/founder/#anmol-thakur" }
+              { "@id": "https://vinestudio.in/about/#ritish-sharma" },
+              { "@id": "https://vinestudio.in/about/#aftab-ahmed" },
+              { "@id": "https://vinestudio.in/about/#anmol-thakur" }
             ]
           },
           {
             "@type": "Person",
-            "@id": "https://vinestudio.in/founder/#aftab-ahmed",
-            "url": "https://vinestudio.in/founder/#aftab-ahmed",
-            "name": "Aftab Ahmed",
-            "jobTitle": "CEO & Co-Founder",
-            "sameAs": ["https://www.linkedin.com/in/aftab-vs/"],
-            "worksFor": { "@id": "https://vinestudio.in/#organization" }
-          },
-          {
-            "@type": "Person",
-            "@id": "https://vinestudio.in/founder/#ritish-sharma",
-            "url": "https://vinestudio.in/founder/#ritish-sharma",
+            "@id": "https://vinestudio.in/about/#ritish-sharma",
             "name": "Ritish Sharma",
-            "jobTitle": "Co-Founder",
+            "jobTitle": "Founder",
             "worksFor": { "@id": "https://vinestudio.in/#organization" }
           },
           {
             "@type": "Person",
-            "@id": "https://vinestudio.in/founder/#anmol-thakur",
-            "url": "https://vinestudio.in/founder/#anmol-thakur",
+            "@id": "https://vinestudio.in/about/#aftab-ahmed",
+            "name": "Aftab Ahmed",
+            "jobTitle": "Founder",
+            "worksFor": { "@id": "https://vinestudio.in/#organization" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://vinestudio.in/about/#anmol-thakur",
             "name": "Anmol Thakur",
-            "jobTitle": "Co-Founder",
+            "jobTitle": "Founder",
             "worksFor": { "@id": "https://vinestudio.in/#organization" }
           }
         ]
@@ -77,133 +74,119 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-
+    <svg class="vine" id="vine" width="56" aria-hidden="true" focusable="false" viewBox="0 0 56 1000">
+      <path class="st" d=""></path>
+      <g></g>
+    </svg>
     <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="site-logo" href="/" aria-label="Vine Studio home">
-          <img src="/assets/brand/vine-studio-logo.svg" alt="Vine Studio" width="1800" height="900">
-        </a>
-
-        <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
-          <svg class="nav-toggle__menu-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg class="nav-toggle__close-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
-
-        <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation" hidden>
-          <ul class="site-nav__list">
-            <li><a href="/">Home</a></li>
-            <li><a href="/services/">Services</a></li>
-            <li><a href="/about/" aria-current="page">About</a></li>
-          </ul>
-          <a class="btn btn-primary" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get Your Free Demo</a>
+      <div class="hd">
+        <a class="logo" href="/" aria-label="Vine Studio home"><img src="/assets/brand/favicon-32x32.png" alt="Vine Studio" width="32" height="32"></a>
+        <a class="btn hd-cta" href="/contact/?type=demo">Get free demo</a>
+        <button class="mb" id="mb" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"></button>
+        <nav class="nav" id="nav" aria-label="Main navigation">
+          <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+          <a href="/services/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Services</a>
+          <a href="/about/" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>About</a>
+          <a href="/contact/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Contact</a>
+          <a class="btn" href="/contact/">Get your free demo</a>
         </nav>
       </div>
     </header>
-
     <main id="main-content">
-      <section class="section page-intro" aria-labelledby="about-title">
-        <div class="container">
-          <div class="about-copy">
-            <h1 id="about-title">About Vine Studio</h1>
+      <section class="site-section hero">
+        <div class="container hero__grid hero__grid--single">
+          <div class="hero__copy" data-enter>
+            <h1 class="section-title">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19C8 11 13 7 20 5M8 16c-1-4 0-7 3-9 2 3 2 6 0 9M12 12c3-1 5 0 7 2-2 2-5 2-7 0" /></svg>
+              <span>About Vine Studio</span>
+            </h1>
             <p>We're Vine Studio. We build websites for businesses that want a proper presence online.</p>
+            <a class="btn btn-primary" href="/contact/">Request your free demo</a>
           </div>
         </div>
       </section>
 
-      <section class="section section--soft" aria-labelledby="who-we-are-title">
-        <div class="container">
-          <div class="about-copy">
-            <h2 id="who-we-are-title">Who we are</h2>
-            <p>We're a small team based in Bhaderwah, Jammu and Kashmir, and we work with businesses both locally and beyond. We mainly build landing pages, business websites and portfolio websites, along with website updates and custom work when needed.</p>
-          </div>
-
+      <section class="site-section site-section--soft" aria-labelledby="who-heading">
+        <div class="container prose" data-reveal>
+          <h2 class="section-title" id="who-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19C8 11 13 7 20 5M8 16c-1-4 0-7 3-9 2 3 2 6 0 9M12 12c3-1 5 0 7 2-2 2-5 2-7 0" /></svg>
+            <span>Who we are</span>
+          </h2>
+          <p>We're a small team based in Bhaderwah, Jammu and Kashmir, and we work with businesses both locally and beyond. We mainly build landing pages, business websites and portfolio websites, along with website updates and custom work when needed.</p>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="how-we-work-title">
-        <div class="container">
-          <div class="about-copy">
-            <h2 id="how-we-work-title">How we work</h2>
-            <p>Our approach is simple. We want to understand your business first, figure out what your website actually needs to do, and then build something that looks good and is easy for your customers to use.</p>
-          </div>
+      <section class="site-section" aria-labelledby="work-heading">
+        <div class="container prose" data-reveal>
+          <h2 class="section-title" id="work-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19C8 11 13 7 20 5M8 16c-1-4 0-7 3-9 2 3 2 6 0 9M12 12c3-1 5 0 7 2-2 2-5 2-7 0" /></svg>
+            <span>How we work</span>
+          </h2>
+          <p>Our approach is simple. We want to understand your business first, figure out what your website needs to do, and then build something that looks good and is easy for your customers to use.</p>
         </div>
       </section>
 
-      <section class="section section--soft" aria-labelledby="affordable-title">
+      <section class="site-section site-section--soft" id="founders" aria-labelledby="affordable-heading">
         <div class="container">
-          <div class="about-copy">
-            <h2 id="affordable-title">Why we keep it affordable</h2>
-            <p>We want smaller businesses to be able to get online without spending a huge amount. We use modern tools to make development faster, while keeping the important parts of the work human-led, from understanding the business to the design and final review.</p>
+          <div class="prose" data-reveal>
+            <h2 class="section-title" id="affordable-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19C8 11 13 7 20 5M8 16c-1-4 0-7 3-9 2 3 2 6 0 9M12 12c3-1 5 0 7 2-2 2-5 2-7 0" /></svg>
+              <span>Why we keep it affordable</span>
+            </h2>
+            <p>We want smaller businesses to get online without spending a huge amount. We use modern tools to make development faster, while keeping the important parts human-led, from understanding your business to the design and final review.</p>
           </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="founders-title">
-        <div class="container">
-          <div class="section-intro founders-intro">
-            <h2 id="founders-title">Founded by Aftab Ahmed, Ritish Sharma and Anmol Thakur</h2>
-            <p>Vine Studio was founded by three people who build websites for businesses that want a proper presence online.</p>
-            <a class="btn btn-text" href="/founder/">Meet the founders</a>
+          <div class="section-heading" data-reveal>
+            <h2 class="section-title" id="founders-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19C8 11 13 7 20 5M8 16c-1-4 0-7 3-9 2 3 2 6 0 9M12 12c3-1 5 0 7 2-2 2-5 2-7 0" /></svg>
+              <span>The founders</span>
+            </h2>
           </div>
-
-          <div class="founders-grid">
-            <article class="founder">
-              <h3>Aftab Ahmed</h3>
-              <p>Founder</p>
-            </article>
-            <article class="founder">
-              <h3>Ritish Sharma</h3>
-              <p>Founder</p>
-            </article>
-            <article class="founder">
-              <h3>Anmol Thakur</h3>
-              <p>Founder</p>
-            </article>
+          <div class="founders-grid" data-reveal>
+            <article class="founder"><h3>Ritish Sharma</h3><p>Founder</p></article>
+            <article class="founder"><h3>Aftab Ahmed</h3><p>Founder</p></article>
+            <article class="founder"><h3>Anmol Thakur</h3><p>Founder</p></article>
           </div>
         </div>
       </section>
 
-      <section class="section section--soft" aria-label="Get your free demo">
-        <div class="container">
-          <div class="about-copy about-closing">
+      <section class="site-section final-cta" aria-labelledby="about-cta-heading">
+        <div class="container final-cta__inner">
+          <div class="final-cta__copy" data-reveal>
+            <h2 class="section-title" id="about-cta-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19C8 11 13 7 20 5M8 16c-1-4 0-7 3-9 2 3 2 6 0 9M12 12c3-1 5 0 7 2-2 2-5 2-7 0" /></svg>
+              <span>Let's talk about your website</span>
+            </h2>
             <p>If you're starting a business, need a website for an existing one, or feel your current website doesn't represent you properly, that's where we come in.</p>
-          <a class="btn btn-primary" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get Your Free Demo</a>
+            <a class="btn btn-primary" href="/contact/">Request your free demo</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container site-footer__inner">
+      <div class="wrap">
         <div class="site-footer__brand">
-          <a class="site-logo" href="/" aria-label="Vine Studio home">
-            <img src="/assets/brand/vine-studio-logo.svg" alt="Vine Studio" width="1800" height="900">
-          </a>
+          <a class="logo" href="/" aria-label="Vine Studio home"><img src="/assets/brand/vine-studio-logo.svg" alt="Vine Studio" width="1800" height="900" loading="lazy"></a>
           <p>Websites Done Right.</p>
         </div>
-
         <nav class="site-footer__nav" aria-label="Footer navigation">
           <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/about/">About</a></li>
             <li><a href="/services/">Services</a></li>
+            <li><a href="/about/" aria-current="page">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
           </ul>
         </nav>
-
-        <address class="site-footer__contact">
+        <div class="site-footer__contact">
           <a href="mailto:vinestudio.in@gmail.com">vinestudio.in@gmail.com</a>
           <a href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <p>Bhaderwah, Jammu and Kashmir</p>
-        </address>
-
+          <span>Bhaderwah, Jammu and Kashmir</span>
+        </div>
         <p class="site-footer__copyright">© 2026 Vine Studio. All rights reserved.</p>
       </div>
     </footer>
+    <a class="instagram-float" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer" aria-label="Message Vine Studio on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="4" /><circle class="instagram-float__dot" cx="17.5" cy="6.5" r="1" /></svg></a>
   </body>
 </html>

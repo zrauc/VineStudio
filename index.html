@@ -2,25 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#511270">
     <title>Vine Studio | Websites Done Right</title>
-    <meta name="description" content="Modern, affordable websites for businesses, creators and brands that want a proper presence online.">
+    <meta name="description" content="Vine Studio designs and builds useful websites for businesses, creators and brands. Request a free one-page demo.">
     <link rel="canonical" href="https://vinestudio.in/">
     <meta property="og:title" content="Vine Studio | Websites Done Right">
-    <meta property="og:description" content="Modern, affordable websites for businesses, creators and brands that want a proper presence online.">
+    <meta property="og:description" content="Vine Studio designs and builds useful websites for businesses, creators and brands. Request a free one-page demo.">
     <meta property="og:image" content="https://vinestudio.in/assets/img/og-image.jpg">
     <meta property="og:url" content="https://vinestudio.in/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Vine Studio | Websites Done Right">
-    <meta name="twitter:description" content="Modern, affordable websites for businesses, creators and brands that want a proper presence online.">
+    <meta name="twitter:description" content="Vine Studio designs and builds useful websites for businesses, creators and brands. Request a free one-page demo.">
     <meta name="twitter:image" content="https://vinestudio.in/assets/img/og-image.jpg">
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/assets/brand/favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="/assets/css/styles.css">
+    <script src="/assets/js/config.js" defer></script>
     <script src="/assets/js/main.js" defer></script>
     <script type="application/ld+json">
       {
@@ -39,196 +40,162 @@
         },
         "sameAs": ["https://instagram.com/vinestudio.in"],
         "founder": [
-          {
-            "@type": "Person",
-            "@id": "https://vinestudio.in/founder/#aftab-ahmed",
-            "url": "https://vinestudio.in/founder/#aftab-ahmed",
-            "name": "Aftab Ahmed",
-            "jobTitle": "CEO & Co-Founder",
-            "sameAs": ["https://www.linkedin.com/in/aftab-vs/"]
-          },
-          {
-            "@type": "Person",
-            "@id": "https://vinestudio.in/founder/#ritish-sharma",
-            "url": "https://vinestudio.in/founder/#ritish-sharma",
-            "name": "Ritish Sharma",
-            "jobTitle": "Co-Founder"
-          },
-          {
-            "@type": "Person",
-            "@id": "https://vinestudio.in/founder/#anmol-thakur",
-            "url": "https://vinestudio.in/founder/#anmol-thakur",
-            "name": "Anmol Thakur",
-            "jobTitle": "Co-Founder"
-          }
+          { "@type": "Person", "name": "Ritish Sharma", "jobTitle": "Founder" },
+          { "@type": "Person", "name": "Aftab Ahmed", "jobTitle": "Founder" },
+          { "@type": "Person", "name": "Anmol Thakur", "jobTitle": "Founder" }
         ]
       }
     </script>
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <svg class="vine" id="vine" width="56" aria-hidden="true" focusable="false" viewBox="0 0 56 1000">
+      <path class="st" d=""></path>
+      <g></g>
+    </svg>
 
     <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="site-logo" href="/" aria-label="Vine Studio home">
-          <img src="/assets/brand/vine-studio-logo.svg" alt="Vine Studio" width="1800" height="900">
+      <div class="hd">
+        <a class="logo" href="/" aria-label="Vine Studio home">
+          <img src="/assets/brand/favicon-32x32.png" alt="Vine Studio" width="32" height="32">
         </a>
-
-        <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
-          <svg class="nav-toggle__menu-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg class="nav-toggle__close-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
-
-        <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation" hidden>
-          <ul class="site-nav__list">
-            <li><a href="/" aria-current="page">Home</a></li>
-            <li><a href="/services/">Services</a></li>
-            <li><a href="/about/">About</a></li>
-          </ul>
-          <a class="btn btn-primary" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get Your Free Demo</a>
+        <a class="btn hd-cta" href="/contact/?type=demo">Get free demo</a>
+        <button class="mb" id="mb" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"></button>
+        <nav class="nav" id="nav" aria-label="Main navigation">
+          <a href="/" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+          <a href="/services/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Services</a>
+          <a href="/about/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>About</a>
+          <a href="/contact/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Contact</a>
+          <a class="btn" href="/contact/">Get your free demo</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content">
-      <section class="section hero" aria-labelledby="hero-title">
-        <div class="container">
-          <div class="hero__content">
-            <h1 id="hero-title">We build websites that build your business.</h1>
-            <p>Modern, affordable websites for businesses, creators and brands that want a proper presence online.</p>
-            <div class="hero__actions">
-              <a class="btn btn-primary" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get Your Free Demo</a>
-              <a class="btn btn-text" href="/services/">View our services</a>
+      <section class="hero" id="top">
+        <div class="wrap hg">
+          <div>
+            <h1 class="rv">We build websites that build your business.</h1>
+            <p class="rv">Modern, affordable websites for businesses, creators and brands.</p>
+            <div class="row rv">
+              <a class="btn" href="/contact/">Get your free demo</a>
+            </div>
+          </div>
+          <div class="stage" aria-hidden="true">
+            <div class="mock">
+              <div class="mk-bar"><i></i><i></i><i></i></div>
+              <div class="mk-b">
+                <div class="mk-nav"><b></b><span></span></div>
+                <div class="mk-h"><span id="ty"></span><u></u></div>
+                <div class="ln ln--wide"></div>
+                <div class="ln ln--mid"></div>
+                <div class="mk-btn"></div>
+                <div class="mk-img"></div>
+              </div>
+            </div>
+            <div class="ph"><b></b><span></span><span></span><em></em></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="mq" aria-hidden="true">
+        <div id="mq">
+          <span>Website design</span><i>•</i><span>Website development</span><i>•</i><span>SEO</span><i>•</i><span>Graphic design</span><i>•</i><span>Local photoshoot</span><i>•</i><span>Video shoot</span><i>•</i><span>Video edit</span><i>•</i>
+          <span>Website design</span><i>•</i><span>Website development</span><i>•</i><span>SEO</span><i>•</i><span>Graphic design</span><i>•</i><span>Local photoshoot</span><i>•</i><span>Video shoot</span><i>•</i><span>Video edit</span><i>•</i>
+          <span>Website design</span><i>•</i><span>Website development</span><i>•</i><span>SEO</span><i>•</i><span>Graphic design</span><i>•</i><span>Local photoshoot</span><i>•</i><span>Video shoot</span><i>•</i><span>Video edit</span><i>•</i>
+          <span>Website design</span><i>•</i><span>Website development</span><i>•</i><span>SEO</span><i>•</i><span>Graphic design</span><i>•</i><span>Local photoshoot</span><i>•</i><span>Video shoot</span><i>•</i><span>Video edit</span><i>•</i>
+        </div>
+      </div>
+
+      <section class="sv" id="services">
+        <div class="wrap">
+          <h2 data-leaf class="rv">Services</h2>
+          <p class="lead rv">Design, build and the media around it, all from one small studio.</p>
+          <div id="list">
+            <a class="sr rv" href="/services/" data-n="01" data-d="Figma designs for desktop and mobile">
+              <small>01</small><div><h3>Website design</h3><p>Layouts that look like your business.</p></div><b aria-hidden="true">→</b>
+            </a>
+            <a class="sr rv" href="/services/" data-n="02" data-d="Fast, responsive, hand-coded pages">
+              <small>02</small><div><h3>Website development</h3><p>Business websites and one-page landing pages.</p></div><b aria-hidden="true">→</b>
+            </a>
+            <a class="sr rv" href="/services/" data-n="03" data-d="Titles, structure and technical basics">
+              <small>03</small><div><h3>SEO</h3><p>Make your site easier to find.</p></div><b aria-hidden="true">→</b>
+            </a>
+            <a class="sr rv" href="/services/" data-n="04" data-d="Consistent visuals for print and feed">
+              <small>04</small><div><h3>Graphic design</h3><p>Posters, menus and social creatives.</p></div><b aria-hidden="true">→</b>
+            </a>
+            <a class="sr rv" href="/services/" data-n="05" data-d="Photos you can use on your site">
+              <small>05</small><div><h3>Local photoshoot</h3><p>Real photos of your place and products.</p></div><b aria-hidden="true">→</b>
+            </a>
+            <a class="sr rv" href="/services/" data-n="06" data-d="Reels and promo clips">
+              <small>06</small><div><h3>Video shoot</h3><p>Short videos for your business.</p></div><b aria-hidden="true">→</b>
+            </a>
+            <a class="sr rv" href="/services/" data-n="07" data-d="Cuts, captions and sound">
+              <small>07</small><div><h3>Video edit</h3><p>Turn raw footage into clean cuts.</p></div><b aria-hidden="true">→</b>
+            </a>
+          </div>
+        </div>
+      </section>
+      <div class="pv" id="pv" aria-hidden="true"><strong></strong><span></span></div>
+
+      <section class="how" id="how">
+        <div class="steps" id="steps">
+          <div class="pin">
+            <div class="wrap sg">
+              <div><div class="big" id="big">01</div></div>
+              <div>
+                <h2 data-leaf>How the free demo works</h2>
+                <div id="si">
+                  <div class="si a"><h3>Message us</h3><p>Tell us about your business on Instagram.</p></div>
+                  <div class="si"><h3>Share your material</h3><p>Send your photos, logo and what you want the website to say.</p></div>
+                  <div class="si"><h3>Review one page</h3><p>We make a one-page demo from what you share for you to review.</p></div>
+                  <div class="si"><h3>Choose what happens next</h3><p>If you like it, we build the real website from scratch. If not, there’s no obligation.</p></div>
+                </div>
+                <p class="note">The demo is a temporary preview. If you don’t go ahead, we delete it and the files you sent.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section--soft" aria-labelledby="what-we-do-title">
-        <div class="container">
-          <div class="section-intro">
-            <h2 id="what-we-do-title">What we do</h2>
-            <p>Vine Studio is a small team that designs and builds websites for people who want to be found and taken seriously online. We keep things simple. We understand your business, work out what your website needs to do, and then build it so it looks good and works well for your customers.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="services-title">
-        <div class="container">
-          <div class="section-intro">
-            <h2 id="services-title">Our services</h2>
-          </div>
-
-          <div class="grid grid--3 service-cards">
-            <article class="service-card">
-              <h3>Website Design</h3>
-              <p>Your website designed in Figma, so you can see exactly how it will look before anything is built.</p>
-              <p class="service-card__price">Starting from ₹3,000.</p>
-              <a class="btn btn-text" href="/services/">See details</a>
-            </article>
-
-            <article class="service-card">
-              <h3>Website Design and Development</h3>
-              <p>Your complete website, designed and built, ready to go live.</p>
-              <p class="service-card__price">Starting from ₹5,000.</p>
-              <a class="btn btn-text" href="/services/">See details</a>
-            </article>
-
-            <article class="service-card">
-              <h3>Landing Page Design and Development</h3>
-              <p>One focused page, designed and built by us.</p>
-              <p class="service-card__price">Starting from ₹4,000.</p>
-              <p>About 72 hours.</p>
-              <a class="btn btn-text" href="/services/">See details</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--soft" aria-labelledby="demo-title">
-        <div class="container">
-          <div class="section-intro">
-            <h2 id="demo-title">How the free demo works</h2>
-          </div>
-
-          <ol class="demo-steps">
-            <li class="demo-step">
-              <span class="demo-step__number">1</span>
-              <p>Message us on Instagram. Tell us about your business.</p>
-            </li>
-            <li class="demo-step">
-              <span class="demo-step__number">2</span>
-              <p>Send us your photos, logo and what you want your website to say.</p>
-            </li>
-            <li class="demo-step">
-              <span class="demo-step__number">3</span>
-              <p>We build a one-page demo from what you send us.</p>
-            </li>
-            <li class="demo-step">
-              <span class="demo-step__number">4</span>
-              <p>You review it. If you like it, we build your real website. If not, no obligation.</p>
-            </li>
-          </ol>
-
-          <p class="demo-note">Note: The demo is a temporary preview. If you go ahead, we build your final website from scratch.</p>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="about-preview-title">
-        <div class="container">
-          <div class="section-intro">
-            <h2 id="about-preview-title">About Vine Studio</h2>
-            <p>We're a small team based in Bhaderwah, Jammu and Kashmir, working with businesses locally and beyond. We keep websites affordable, and we keep the important parts of the work human-led, from understanding your business to design and final review.</p>
-            <a class="btn btn-text" href="/about/">Learn more about us</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--soft final-cta" aria-labelledby="final-cta-title">
-        <div class="container">
-          <div class="final-cta__content">
-            <h2 id="final-cta-title">Not sure what your website should look like?</h2>
-            <p>Message us about your business and we'll build a free one-page demo from what you share with us.</p>
-            <div>
-              <a class="btn btn-primary" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Get Your Free Demo</a>
-              <p class="final-cta__note">Free, one page, no obligation.</p>
-            </div>
-          </div>
+      <section class="cta" id="contact">
+        <div class="wrap">
+          <h2>What could your website do?</h2>
+          <p>Tell us about your business. We’ll make a free one-page demo from the material you share.</p>
+          <a class="btn" href="/contact/">Get your free demo</a>
+          <small>Free, one page, no obligation. Most projects usually take under 7 days.</small>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container site-footer__inner">
+      <div class="wrap">
         <div class="site-footer__brand">
-          <a class="site-logo" href="/" aria-label="Vine Studio home">
-            <img src="/assets/brand/vine-studio-logo.svg" alt="Vine Studio" width="1800" height="900">
+          <a class="logo" href="/" aria-label="Vine Studio home">
+            <img src="/assets/brand/vine-studio-logo.svg" alt="Vine Studio" width="1800" height="900" loading="lazy">
           </a>
           <p>Websites Done Right.</p>
         </div>
-
         <nav class="site-footer__nav" aria-label="Footer navigation">
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about/">About</a></li>
+            <li><a href="/" aria-current="page">Home</a></li>
             <li><a href="/services/">Services</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
           </ul>
         </nav>
-
-        <address class="site-footer__contact">
+        <div class="site-footer__contact">
           <a href="mailto:vinestudio.in@gmail.com">vinestudio.in@gmail.com</a>
           <a href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <p>Bhaderwah, Jammu and Kashmir</p>
-        </address>
-
+          <span>Bhaderwah, Jammu and Kashmir</span>
+        </div>
         <p class="site-footer__copyright">© 2026 Vine Studio. All rights reserved.</p>
       </div>
     </footer>
+    <a class="instagram-float" href="https://instagram.com/vinestudio.in" target="_blank" rel="noopener noreferrer" aria-label="Message Vine Studio on Instagram">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-float__dot" cx="17.5" cy="6.5" r="1"></circle></svg>
+    </a>
   </body>
 </html>

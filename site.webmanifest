@@ -4,7 +4,7 @@
   "description": "Websites Done Right.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
+  "background_color": "#FAF8F4",
   "theme_color": "#511270",
   "icons": [
     {

@@ -3,26 +3,32 @@
 
   <url>
     <loc>https://vinestudio.in/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 
   <url>
     <loc>https://vinestudio.in/about/</loc>
-  </url>
-
-  <url>
-    <loc>https://vinestudio.in/founder/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 
   <url>
     <loc>https://vinestudio.in/services/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+
+  <url>
+    <loc>https://vinestudio.in/contact/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 
   <url>
     <loc>https://vinestudio.in/privacy/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 
   <url>
     <loc>https://vinestudio.in/terms/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 
 </urlset>
