@@ -1,6 +1,19 @@
 const GA_MEASUREMENT_ID = 'G-51CBY9F45Z';
 
-if (GA_MEASUREMENT_ID) {
+let analyticsLoaded = false;
+let analyticsTimer;
+
+const loadAnalytics = () => {
+  if (!GA_MEASUREMENT_ID || analyticsLoaded) {
+    return;
+  }
+
+  analyticsLoaded = true;
+  window.clearTimeout(analyticsTimer);
+  ['scroll', 'pointerdown', 'keydown'].forEach((eventName) => {
+    window.removeEventListener(eventName, loadAnalytics);
+  });
+
   const analyticsScript = document.createElement('script');
   analyticsScript.async = true;
   analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
@@ -10,10 +23,16 @@ if (GA_MEASUREMENT_ID) {
   function gtag() {
     window.dataLayer.push(arguments);
   }
+  window.gtag = window.gtag || gtag;
 
-  gtag('js', new Date());
-  gtag('config', GA_MEASUREMENT_ID);
-}
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID);
+};
+
+analyticsTimer = window.setTimeout(loadAnalytics, 4000);
+['scroll', 'pointerdown', 'keydown'].forEach((eventName) => {
+  window.addEventListener(eventName, loadAnalytics, { once: true, passive: true });
+});
 
 document.documentElement.classList.add('js');
 
@@ -111,9 +130,23 @@ let currentStep = -1;
 
 const vineX = (y) => 28 + 10 * Math.sin(y / 110);
 
-const updateScrollDesign = () => {
+const updateScrollDesign = (measuredStepRect) => {
+  const visibleY = window.scrollY + window.innerHeight * 0.65;
+  const stepRect = steps && stepItems.length && stepNumber
+    ? measuredStepRect || steps.getBoundingClientRect()
+    : null;
+  const progress = stepRect
+    ? reducedMotion.matches
+      ? 0
+      : Math.min(1, Math.max(0, -stepRect.top / Math.max(1, stepRect.height - window.innerHeight)))
+    : 0;
+  const stepIndex = stepRect
+    ? reducedMotion.matches
+      ? 0
+      : Math.min(stepItems.length - 1, Math.floor(progress * stepItems.length))
+    : -1;
+
   if (vinePath) {
-    const visibleY = window.scrollY + window.innerHeight * 0.65;
     vinePath.style.strokeDashoffset = reducedMotion.matches
       ? '0'
       : String(Math.max(0, vineLength - vineLength * Math.min(1, visibleY / vineHeight)));
@@ -122,15 +155,7 @@ const updateScrollDesign = () => {
     });
   }
 
-  if (steps && stepItems.length && stepNumber) {
-    const rect = steps.getBoundingClientRect();
-    const progress = reducedMotion.matches
-      ? 0
-      : Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight)));
-    const stepIndex = reducedMotion.matches
-      ? 0
-      : Math.min(stepItems.length - 1, Math.floor(progress * stepItems.length));
-
+  if (stepRect) {
     if (stepIndex !== currentStep) {
       currentStep = stepIndex;
       stepItems.forEach((item, index) => item.classList.toggle('a', reducedMotion.matches || index === stepIndex));
@@ -144,26 +169,36 @@ const buildVine = () => {
     return;
   }
 
-  var H = Math.round(document.querySelector('footer').getBoundingClientRect().bottom + scrollY);
-  vineHeight = H;
-  let pathData = '';
-  vine.setAttribute('height', H);
-  vine.setAttribute('viewBox', `0 0 56 ${H}`);
+  const footer = document.querySelector('footer');
+  if (!footer) {
+    return;
+  }
 
-  for (let y = 0; y <= H; y += 20) {
+  const H = Math.round(footer.getBoundingClientRect().bottom + window.scrollY);
+  const headings = document.body.classList.contains('home-page')
+    ? document.querySelectorAll('[data-leaf]')
+    : document.querySelectorAll('main h2');
+  const measuredStepRect = steps && stepItems.length && stepNumber
+    ? steps.getBoundingClientRect()
+    : null;
+  const headingYs = [...headings].map((heading) => (
+    heading.getBoundingClientRect().top + window.scrollY + 20
+  ));
+  let pathData = '';
+
+  for (let y = 0; y <= H; y += 40) {
     pathData += `${y ? 'L' : 'M'}${vineX(y).toFixed(1)} ${y}`;
   }
 
+  vineHeight = H;
+  vine.setAttribute('height', H);
+  vine.setAttribute('viewBox', `0 0 56 ${H}`);
   vinePath.setAttribute('d', pathData);
   vineLength = vinePath.getTotalLength();
   vinePath.style.strokeDasharray = String(vineLength);
   vineLeaves.replaceChildren();
 
-  const headings = document.body.classList.contains('home-page')
-    ? document.querySelectorAll('[data-leaf]')
-    : document.querySelectorAll('main h2');
-  leafPositions = [...headings].map((heading, index) => {
-    const y = heading.getBoundingClientRect().top + window.scrollY + 20;
+  leafPositions = headingYs.map((y, index) => {
     const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     group.setAttribute('transform', `translate(${vineX(y).toFixed(1)} ${y}) scale(${index % 2 ? 1 : -1} 1) rotate(-25)`);
@@ -186,7 +221,7 @@ const buildVine = () => {
     leafPositions.push({ element: leaf, y });
   });
 
-  updateScrollDesign();
+  updateScrollDesign(measuredStepRect);
 };
 
 let scrollUpdatePending = false;
@@ -199,12 +234,27 @@ window.addEventListener('scroll', () => {
     });
   }
 }, { passive: true });
-window.addEventListener('resize', buildVine);
-window.addEventListener('load', buildVine, { once: true });
+let pageLoaded = false;
+let vineResizeTimer;
+const scheduleVineBuild = () => window.requestAnimationFrame(buildVine);
+window.addEventListener('resize', () => {
+  if (!pageLoaded) {
+    return;
+  }
+  window.clearTimeout(vineResizeTimer);
+  vineResizeTimer = window.setTimeout(scheduleVineBuild, 200);
+});
+window.addEventListener('load', () => {
+  pageLoaded = true;
+  scheduleVineBuild();
+}, { once: true });
 reducedMotion.addEventListener('change', updateScrollDesign);
-buildVine();
 if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(buildVine);
+  document.fonts.ready.then(() => {
+    if (pageLoaded) {
+      scheduleVineBuild();
+    }
+  });
 }
 
 // Keep the floating Instagram link clear of nearby content and Instagram actions.
@@ -212,6 +262,11 @@ const instagramFloat = document.querySelector('.instagram-float');
 
 if (instagramFloat) {
   const placeInstagramFloat = () => {
+    var mobileNavigation = document.getElementById('nav') || document.querySelector('.nav');
+    if (!mobileNavigation) {
+      return;
+    }
+
     instagramFloat.style.removeProperty('visibility');
     instagramFloat.style.removeProperty('bottom');
 
@@ -243,7 +298,7 @@ if (instagramFloat) {
       return;
     }
 
-    if (!mobileNavigation.matches) {
+    if (!window.matchMedia('(max-width: 760px)').matches) {
       return;
     }
 
