@@ -1978,7 +1978,7 @@ body::before{display:none}
 }
 .hd-cta{display:none}
 @media(max-width:760px){
-header .hd .hd-cta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto;min-height:42px;padding:0 18px;border-radius:21px;background:var(--btn);color:var(--on)!important;font-size:14px;font-weight:600;white-space:nowrap;position:relative;z-index:1}
+header .hd .hd-cta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto;min-height:42px;padding:0 18px;border-radius:21px;background:#141214!important;color:#FAF8F4!important;font-size:14px;font-weight:600;white-space:nowrap;position:relative;z-index:1}
 .logo{flex:0 1 auto;min-width:0}
 .logo img,.logo svg{height:30px;width:auto;max-width:100%}
 }
